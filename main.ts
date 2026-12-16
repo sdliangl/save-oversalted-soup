@@ -1,19 +1,18 @@
 // Save the Oversalted Soup
-// Dilution is the only real fix, so the plan removes and replaces broth, then rebalances with acid, fat and unsalted bulk.
-// The whole entry is the text below: the program writes it, unchanged and
-// deterministic, to entry.txt in the output directory the grader provides
-// (MAKEFUN_OUTPUT_DIR locally, /output in the sandbox).
+// Practical rescue steps, under 780 characters.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const entry = "1. Ladle out one third of the soup; freeze it as seasoning for a future unsalted pot.\n2. Replace it with the same volume of hot water and simmer 5 minutes.\n3. Stir in unsalted bulk: a rinsed tin of beans or 2 cups frozen vegetables, plus 1 cup cooked rice or small pasta if you have it.\n4. Simmer 8 more minutes. Add 2 teaspoons lemon juice or vinegar, 1 teaspoon sugar and 1 tablespoon olive oil.\n5. Taste before adding anything else; serve with unsalted bread. Still salty? Repeat step 1 once — never just add potato and hope.\nWhy it works: dilution lowers the salt in every spoonful, while acid, fat and bulk make the remaining salt taste balanced.";
-
-const cap = 780;
-if (entry.length === 0 || entry.length > cap) {
-  throw new Error(`entry must be 1..${cap} characters, got ${entry.length}`);
-}
+const rescue = [
+  "Too salty? Don't reach for sugar yet; rescue it in order.",
+  "1) Dilute: stir in unsalted stock or water a ladle at a time, tasting between additions.",
+  "2) Bulk it up: add unsalted potatoes, rice, or extra vegetables; they soak up salt as they cook.",
+  "3) Balance: a squeeze of lemon or splash of vinegar and a knob of butter or cream rounds out saltiness.",
+  "4) Serve over plain rice or bread so each bite carries less salt.",
+  "Skip the raw-potato myth: it absorbs salty liquid, not salt itself, so dilution does the real work.",
+].join(" ");
 
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
-writeFileSync(join(outDir, "entry.txt"), entry + "\n", "utf8");
-console.log(entry);
+writeFileSync(join(outDir, "entry.txt"), rescue + "\n", "utf8");
+console.log(rescue);
